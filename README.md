@@ -13,7 +13,7 @@
 [![License](https://img.shields.io/badge/license-MIT-%230172ad)](https://github.com/picocss/pico/blob/master/LICENSE.md)
 [![X (formerly Twitter)](https://img.shields.io/twitter/url/https/twitter.com/picocss.svg?style=social&label=Follow%20%40picocss)](https://x.com/picocss)
 
-## Pico CSS is <strikethrough>no longer maintained</strikethrough> forked as pico-reloaded.
+## Pico CSS is <strike>no longer maintained</strike> forked as pico-reloaded.
 
 [v2.1.1](https://github.com/picocss/pico/releases/tag/v2.1.1) is the final release.
 
