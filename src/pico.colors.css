@@ -1,0 +1,16 @@
+@charset "UTF-8";
+/*!
+ * Pico Reloaded v{{version}} (https://github.com/jtarleton/pico-reloaded)
+ * A fork of Pico CSS v2.1.1 by Lucas Larroche (https://picocss.com)
+ * Copyright 2019-2026 - Licensed under MIT
+ */
+
+/*
+ * Color palette and utility classes:
+ *   --pico-color-<family>-<shade> variables (OKLCH source)
+ *   .pico-color-<family>-<shade>       { color }
+ *   .pico-background-<family>-<shade>  { background-color + readable color }
+ */
+@import "./colors/palette.css";
+
+@pico-color-utilities;

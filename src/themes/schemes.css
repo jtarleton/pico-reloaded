@@ -1,0 +1,430 @@
+/**
+ * Color schemes
+ *
+ * @pico-scheme light: the default, forced with data-theme="light".
+ * @pico-scheme dark: automatic with prefers-color-scheme, forced with
+ * data-theme="dark". The compiler writes each scheme's selectors (and
+ * the media query) exactly as Pico v2 did.
+ *
+ * Colors reference the OKLCH palette and use standard color functions:
+ *   color-mix(in srgb, A, B)          -> the Sass mix() Pico v2 used
+ *   rgb(from A r g b / 0.5)           -> A with 50% opacity
+ * The compiler evaluates them at build time.
+ *
+ * The primary colors below are the default theme (azure); the compiler
+ * swaps them for the selected theme (src/themes/colors.css).
+ */
+
+@pico-scheme light {
+
+    color-scheme: light;
+    --pico-background-color: #fff;
+
+    /* Text color */
+    --pico-color: var(--pico-color-zinc-750);
+
+    /* Text selection color */
+    --pico-text-selection-color: rgb(from var(--pico-color-azure-400) r g b / 0.25);
+
+    /* Muted colors */
+    --pico-muted-color: var(--pico-color-zinc-550);
+    --pico-muted-border-color: color-mix(in srgb, var(--pico-color-slate-100), var(--pico-color-slate-50));
+
+    /* Primary colors */
+    --pico-primary: var(--pico-color-azure-550);
+    --pico-primary-background: var(--pico-color-azure-550);
+    --pico-primary-border: var(--pico-primary-background);
+    --pico-primary-underline: rgb(from var(--pico-color-azure-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-azure-650);
+    --pico-primary-hover-background: var(--pico-color-azure-600);
+    --pico-primary-hover-border: var(--pico-primary-hover-background);
+    --pico-primary-hover-underline: var(--pico-primary-hover);
+    --pico-primary-focus: rgb(from var(--pico-color-azure-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+
+    /* Secondary colors */
+    --pico-secondary: var(--pico-color-slate-550);
+    --pico-secondary-background: var(--pico-color-slate-600);
+    --pico-secondary-border: var(--pico-secondary-background);
+    --pico-secondary-underline: rgb(from var(--pico-color-slate-550) r g b / 0.5);
+    --pico-secondary-hover: var(--pico-color-slate-650);
+    --pico-secondary-hover-background: var(--pico-color-slate-650);
+    --pico-secondary-hover-border: var(--pico-secondary-hover-background);
+    --pico-secondary-hover-underline: var(--pico-secondary-hover);
+    --pico-secondary-focus: rgb(from var(--pico-color-slate-550) r g b / 0.25);
+    --pico-secondary-inverse: #fff;
+
+    /* Contrast colors */
+    --pico-contrast: var(--pico-color-slate-900);
+    --pico-contrast-background: var(--pico-color-slate-900);
+    --pico-contrast-border: var(--pico-contrast-background);
+    --pico-contrast-underline: rgb(from var(--pico-color-slate-900) r g b / 0.5);
+    --pico-contrast-hover: #000;
+    --pico-contrast-hover-background: #000;
+    --pico-contrast-hover-border: var(--pico-contrast-hover-background);
+    --pico-contrast-hover-underline: var(--pico-secondary-hover);
+    --pico-contrast-focus: rgb(from var(--pico-color-slate-550) r g b / 0.25);
+    --pico-contrast-inverse: #fff;
+
+    /* Box shadow */
+    --pico-box-shadow: 0.0145rem 0.029rem 0.174rem rgb(from var(--pico-color-slate-400) r g b / 0.01698), 0.0335rem 0.067rem 0.402rem rgb(from var(--pico-color-slate-400) r g b / 0.024), 0.0625rem 0.125rem 0.75rem rgb(from var(--pico-color-slate-400) r g b / 0.03), 0.1125rem 0.225rem 1.35rem rgb(from var(--pico-color-slate-400) r g b / 0.036), 0.2085rem 0.417rem 2.502rem rgb(from var(--pico-color-slate-400) r g b / 0.04302), 0.5rem 1rem 6rem rgb(from var(--pico-color-slate-400) r g b / 0.06), 0 0 0 0.0625rem rgb(from var(--pico-color-slate-400) r g b / 0.015);
+
+    /* Typography */
+    @pico-if module(content/typography) {
+      /* Headings colors */
+      --pico-h1-color: var(--pico-color-zinc-800);
+      --pico-h2-color: var(--pico-color-zinc-750);
+      --pico-h3-color: var(--pico-color-zinc-700);
+      --pico-h4-color: var(--pico-color-zinc-650);
+      --pico-h5-color: var(--pico-color-zinc-600);
+      --pico-h6-color: var(--pico-color-zinc-550);
+
+      /* Highlighted text (<mark>) */
+      --pico-mark-background-color: color-mix(in srgb, var(--pico-color-amber-100), var(--pico-color-amber-50));
+      --pico-mark-color: var(--pico-color-zinc-950);
+
+      /* Inserted (<ins>) & Deleted (<del>) */
+      --pico-ins-color: color-mix(in srgb, var(--pico-color-jade-450), var(--pico-color-zinc-750));
+      --pico-del-color: color-mix(in srgb, var(--pico-color-red-500), var(--pico-color-zinc-750));
+
+      /* Blockquote */
+      --pico-blockquote-border-color: var(--pico-muted-border-color);
+      --pico-blockquote-footer-color: var(--pico-muted-color);
+    }
+
+    /* Button */
+    @pico-if module(content/button) {
+      /* To disable box-shadow, remove the var or set to '0 0 0 rgba(0, 0, 0, 0)' */
+      /* Don't use, 'none, 'false, 'null', '0', etc. */
+      --pico-button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      --pico-button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    /* Table */
+    @pico-if module(content/table) {
+      --pico-table-border-color: var(--pico-muted-border-color);
+      --pico-table-row-stripped-background-color: rgb(from var(--pico-color-zinc-500) r g b / 0.0375);
+    }
+
+    /* Code */
+    @pico-if module(content/code) {
+      --pico-code-background-color: color-mix(in srgb, var(--pico-color-slate-50) 75%, #fff);
+      --pico-code-color: var(--pico-color-zinc-550);
+      --pico-code-kbd-background-color: var(--pico-color);
+      --pico-code-kbd-color: var(--pico-background-color);
+    }
+
+    /* Form elements */
+    @pico-if module(forms/basics) {
+      --pico-form-element-background-color: color-mix(in srgb, var(--pico-color-slate-50) 25%, #fff);
+      --pico-form-element-selected-background-color: var(--pico-color-slate-100);
+      --pico-form-element-border-color: var(--pico-color-slate-150);
+      --pico-form-element-color: var(--pico-color-zinc-850);
+      --pico-form-element-placeholder-color: var(--pico-muted-color);
+      --pico-form-element-active-background-color: #fff;
+      --pico-form-element-active-border-color: var(--pico-primary-border);
+      --pico-form-element-focus-color: var(--pico-primary-border);
+      --pico-form-element-disabled-opacity: 0.5;
+      --pico-form-element-invalid-border-color: color-mix(in srgb, var(--pico-color-red-500), var(--pico-color-zinc-350));
+      --pico-form-element-invalid-active-border-color: color-mix(in srgb, var(--pico-color-red-500) 75%, var(--pico-color-zinc-350));
+      --pico-form-element-invalid-focus-color: var(--pico-form-element-invalid-active-border-color);
+      --pico-form-element-valid-border-color: color-mix(in srgb, var(--pico-color-jade-450), var(--pico-color-zinc-350));
+      --pico-form-element-valid-active-border-color: color-mix(in srgb, var(--pico-color-jade-450) 75%, var(--pico-color-zinc-350));
+      --pico-form-element-valid-focus-color: var(--pico-form-element-valid-active-border-color);
+    }
+
+    /* Switch (input[type="checkbox"][role="switch"]) */
+    @pico-if module(forms/checkbox-radio-switch) {
+      --pico-switch-background-color: var(--pico-color-slate-200);
+      --pico-switch-checked-background-color: var(--pico-primary-background);
+      --pico-switch-color: #fff;
+      --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    /* Range (input[type="range"]) */
+    @pico-if module(forms/input-range) {
+      --pico-range-border-color: var(--pico-color-slate-100);
+      --pico-range-active-border-color: var(--pico-color-slate-200);
+      --pico-range-thumb-border-color: var(--pico-background-color);
+      --pico-range-thumb-color: var(--pico-secondary-background);
+      --pico-range-thumb-active-color: var(--pico-primary-background);
+    }
+
+    /* Accordion (<details>) */
+    @pico-if module(components/accordion) {
+      --pico-accordion-border-color: var(--pico-muted-border-color);
+      --pico-accordion-active-summary-color: var(--pico-primary-hover);
+      --pico-accordion-close-summary-color: var(--pico-color);
+      --pico-accordion-open-summary-color: var(--pico-muted-color);
+    }
+
+    /* Card (<article>) */
+    @pico-if module(components/card) {
+      --pico-card-background-color: var(--pico-background-color);
+      --pico-card-border-color: var(--pico-muted-border-color);
+      --pico-card-box-shadow: var(--pico-box-shadow);
+      --pico-card-sectioning-background-color: color-mix(in srgb, var(--pico-color-slate-50) 25%, #fff);
+    }
+
+    /* Dropdown (details.dropdown) */
+    @pico-if module(components/dropdown) and classes {
+      --pico-dropdown-background-color: #fff;
+      --pico-dropdown-border-color: var(--pico-color-slate-50);
+      --pico-dropdown-box-shadow: var(--pico-box-shadow);
+      --pico-dropdown-color: var(--pico-color);
+      --pico-dropdown-hover-background-color: var(--pico-color-slate-50);
+    }
+
+    /* Loading ([aria-busy=true]) */
+    @pico-if module(components/loading) {
+      --pico-loading-spinner-opacity: 0.5;
+    }
+
+    /* Modal (<dialog>) */
+    @pico-if module(components/modal) {
+      --pico-modal-overlay-background-color: rgb(from color-mix(in srgb, var(--pico-color-zinc-100), var(--pico-color-zinc-50)) r g b / 0.75);
+    }
+
+    /* Progress */
+    @pico-if module(components/progress) {
+      --pico-progress-background-color: var(--pico-color-slate-100);
+      --pico-progress-color: var(--pico-primary-background);
+    }
+
+    /* Tooltip ([data-tooltip]) */
+    @pico-if module(components/tooltip) {
+      --pico-tooltip-background-color: var(--pico-contrast-background);
+      --pico-tooltip-color: var(--pico-contrast-inverse);
+    }
+
+    /* Form validation icons */
+    @pico-if module(forms/basics) {
+      --pico-icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(76, 154.5, 137.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      --pico-icon-invalid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(200.25, 79.25, 72.25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E");
+    }
+
+    /* Focus for buttons, radio and select */
+    @pico-if module(forms/basics) {
+      input:is([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"]) {
+        --pico-form-element-focus-color: var(--pico-primary-focus);
+      }
+    }
+}
+
+@pico-scheme dark {
+
+    color-scheme: dark;
+    --pico-background-color: color-mix(in srgb, var(--pico-color-slate-950), var(--pico-color-slate-900));
+
+    /* Text color */
+    --pico-color: var(--pico-color-zinc-200);
+
+    /* Text selection color */
+    --pico-text-selection-color: rgb(from var(--pico-color-azure-350) r g b / 0.1875);
+
+    /* Muted colors */
+    --pico-muted-color: var(--pico-color-zinc-450);
+    --pico-muted-border-color: var(--pico-color-slate-850);
+
+    /* Primary colors */
+    --pico-primary: var(--pico-color-azure-350);
+    --pico-primary-background: var(--pico-color-azure-550);
+    --pico-primary-border: var(--pico-primary-background);
+    --pico-primary-underline: rgb(from var(--pico-color-azure-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-azure-250);
+    --pico-primary-hover-background: var(--pico-color-azure-500);
+    --pico-primary-hover-border: var(--pico-primary-hover-background);
+    --pico-primary-hover-underline: var(--pico-primary-hover);
+    --pico-primary-focus: rgb(from var(--pico-color-azure-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+
+    /* Secondary colors */
+    --pico-secondary: var(--pico-color-zinc-350);
+    --pico-secondary-background: var(--pico-color-slate-600);
+    --pico-secondary-border: var(--pico-secondary-background);
+    --pico-secondary-underline: rgb(from var(--pico-color-zinc-350) r g b / 0.5);
+    --pico-secondary-hover: var(--pico-color-zinc-250);
+    --pico-secondary-hover-background: var(--pico-color-slate-550);
+    --pico-secondary-hover-border: var(--pico-secondary-hover-background);
+    --pico-secondary-hover-underline: var(--pico-secondary-hover);
+    --pico-secondary-focus: rgb(from var(--pico-color-slate-350) r g b / 0.25);
+    --pico-secondary-inverse: #fff;
+
+    /* Contrast colors */
+    --pico-contrast: var(--pico-color-slate-100);
+    --pico-contrast-background: var(--pico-color-slate-50);
+    --pico-contrast-border: var(--pico-contrast-background);
+    --pico-contrast-underline: rgb(from var(--pico-color-slate-100) r g b / 0.5);
+    --pico-contrast-hover: #fff;
+    --pico-contrast-hover-background: #fff;
+    --pico-contrast-hover-border: var(--pico-contrast-hover-background);
+    --pico-contrast-hover-underline: var(--pico-contrast-hover);
+    --pico-contrast-focus: rgb(from var(--pico-color-slate-150) r g b / 0.25);
+    --pico-contrast-inverse: #000;
+
+    /* Box shadow */
+    --pico-box-shadow: 0.0145rem 0.029rem 0.174rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.01698), 0.0335rem 0.067rem 0.402rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.024), 0.0625rem 0.125rem 0.75rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.03), 0.1125rem 0.225rem 1.35rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.036), 0.2085rem 0.417rem 2.502rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.04302), 0.5rem 1rem 6rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.06), 0 0 0 0.0625rem rgb(from color-mix(in srgb, #000, var(--pico-color-slate-950)) r g b / 0.015);
+
+    /* Typography */
+    @pico-if module(content/typography) {
+      /* Headings colors */
+      --pico-h1-color: var(--pico-color-zinc-50);
+      --pico-h2-color: var(--pico-color-zinc-100);
+      --pico-h3-color: var(--pico-color-zinc-200);
+      --pico-h4-color: var(--pico-color-zinc-250);
+      --pico-h5-color: var(--pico-color-zinc-300);
+      --pico-h6-color: var(--pico-color-zinc-400);
+
+      /* Highlighted text (<mark>) */
+      --pico-mark-background-color: var(--pico-color-azure-750);
+      --pico-mark-color: #fff;
+
+      /* Inserted (<ins>) & Deleted (<del>) */
+      --pico-ins-color: color-mix(in srgb, var(--pico-color-jade-450), var(--pico-color-zinc-200));
+      --pico-del-color: color-mix(in srgb, var(--pico-color-red-500), var(--pico-color-zinc-200));
+
+      /* Blockquote */
+      --pico-blockquote-border-color: var(--pico-muted-border-color);
+      --pico-blockquote-footer-color: var(--pico-muted-color);
+    }
+
+    /* Button */
+    @pico-if module(content/button) {
+      /* To disable box-shadow, remove the var or set to '0 0 0 rgba(0, 0, 0, 0)' */
+      /* Don't use, 'none, 'false, 'null', '0', etc. */
+      --pico-button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      --pico-button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    /* Table */
+    @pico-if module(content/table) {
+      --pico-table-border-color: var(--pico-muted-border-color);
+      --pico-table-row-stripped-background-color: rgb(from var(--pico-color-zinc-500) r g b / 0.0375);
+    }
+
+    /* Code */
+    @pico-if module(content/code) {
+      --pico-code-background-color: color-mix(in srgb, var(--pico-color-slate-900) 75%, var(--pico-color-slate-850));
+      --pico-code-color: var(--pico-color-zinc-400);
+      --pico-code-kbd-background-color: var(--pico-color);
+      --pico-code-kbd-color: var(--pico-background-color);
+    }
+
+    /* Form elements */
+    @pico-if module(forms/basics) {
+      --pico-form-element-background-color: color-mix(in srgb, var(--pico-color-slate-900), var(--pico-color-slate-850));
+      --pico-form-element-selected-background-color: var(--pico-color-slate-800);
+      --pico-form-element-border-color: var(--pico-color-slate-800);
+      --pico-form-element-color: var(--pico-color-zinc-100);
+      --pico-form-element-placeholder-color: var(--pico-color-zinc-400);
+        --pico-form-element-active-background-color: color-mix(in srgb, var(--pico-color-slate-900) 75%, var(--pico-color-slate-850));
+      --pico-form-element-active-border-color: var(--pico-primary-border);
+      --pico-form-element-focus-color: var(--pico-primary-border);
+      --pico-form-element-disabled-opacity: 0.5;
+      --pico-form-element-invalid-border-color: color-mix(in srgb, var(--pico-color-red-500), var(--pico-color-slate-600));
+      --pico-form-element-invalid-active-border-color: color-mix(in srgb, var(--pico-color-red-500) 75%, var(--pico-color-slate-600));
+      --pico-form-element-invalid-focus-color: var(--pico-form-element-invalid-active-border-color);
+      --pico-form-element-valid-border-color: color-mix(in srgb, var(--pico-color-jade-450), var(--pico-color-slate-600));
+      --pico-form-element-valid-active-border-color: color-mix(in srgb, var(--pico-color-jade-450) 75%, var(--pico-color-slate-600));
+      --pico-form-element-valid-focus-color: var(--pico-form-element-valid-active-border-color);
+    }
+
+    /* Switch (input[type="checkbox"][role="switch"]) */
+    @pico-if module(forms/checkbox-radio-switch) {
+      --pico-switch-background-color: var(--pico-color-slate-750);
+      --pico-switch-checked-background-color: var(--pico-primary-background);
+      --pico-switch-color: #fff;
+      --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    /* Range (input[type="range"]) */
+    @pico-if module(forms/input-range) {
+      --pico-range-border-color: var(--pico-color-slate-850);
+      --pico-range-active-border-color: var(--pico-color-slate-800);
+      --pico-range-thumb-border-color: var(--pico-background-color);
+      --pico-range-thumb-color: var(--pico-secondary-background);
+      --pico-range-thumb-active-color: var(--pico-primary-background);
+    }
+
+    /* Accordion (<details>) */
+    @pico-if module(components/accordion) {
+      --pico-accordion-border-color: var(--pico-muted-border-color);
+      --pico-accordion-active-summary-color: var(--pico-primary-hover);
+      --pico-accordion-close-summary-color: var(--pico-color);
+      --pico-accordion-open-summary-color: var(--pico-muted-color);
+    }
+
+    /* Card (<article>) */
+    @pico-if module(components/card) {
+      --pico-card-background-color: var(--pico-color-slate-900);
+      --pico-card-border-color: var(--pico-card-background-color);
+      --pico-card-box-shadow: var(--pico-box-shadow);
+      --pico-card-sectioning-background-color: color-mix(in srgb, var(--pico-color-slate-900) 75%, var(--pico-color-slate-850));
+    }
+
+    /* Dropdown (details.dropdown) */
+    @pico-if module(components/dropdown) and classes {
+      --pico-dropdown-background-color: var(--pico-color-slate-900);
+      --pico-dropdown-border-color: var(--pico-color-slate-850);
+      --pico-dropdown-box-shadow: var(--pico-box-shadow);
+      --pico-dropdown-color: var(--pico-color);
+      --pico-dropdown-hover-background-color: var(--pico-color-slate-850);
+    }
+
+    /* Loading ([aria-busy=true]) */
+    @pico-if module(components/loading) {
+      --pico-loading-spinner-opacity: 0.5;
+    }
+
+    /* Modal (<dialog>) */
+    @pico-if module(components/modal) {
+      --pico-modal-overlay-background-color: rgb(from color-mix(in srgb, #000, var(--pico-color-zinc-950)) r g b / 0.75);
+    }
+
+    /* Progress */
+    @pico-if module(components/progress) {
+      --pico-progress-background-color: var(--pico-color-slate-850);
+      --pico-progress-color: var(--pico-primary-background);
+    }
+
+    /* Tooltip ([data-tooltip]) */
+    @pico-if module(components/tooltip) {
+      --pico-tooltip-background-color: var(--pico-contrast-background);
+      --pico-tooltip-color: var(--pico-contrast-inverse);
+    }
+
+    /* Form validation icons */
+    @pico-if module(forms/basics) {
+      --pico-icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      --pico-icon-invalid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E");
+    }
+
+    /* Focus for buttons, radio and select */
+    @pico-if module(forms/basics) {
+      input:is([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"]) {
+        --pico-form-element-focus-color: var(--pico-primary-focus);
+      }
+    }
+
+    /* Chevron icons: black icon on .contrast accordion and dropdown buttons */
+    @pico-if (module(components/accordion) or module(components/dropdown)) and classes {
+      & details summary[role="button"].contrast:not(.outline)::after {
+        filter: brightness(0);
+      }
+    }
+
+    /* Loading icon: black spinner on .contrast buttons */
+    @pico-if module(components/loading) and classes {
+      & [aria-busy="true"]:not(input, select, textarea).contrast:is(button, [type="submit"], [type="button"], [type="reset"], [role="button"]):not(.outline)::before {
+        filter: brightness(0);
+      }
+    }
+}
+
+/* Accent color for native form controls */
+& progress,
+& [type="checkbox"],
+& [type="radio"],
+& [type="range"] {
+  accent-color: var(--pico-primary);
+}

@@ -1,0 +1,129 @@
+/**
+ * Popover ([popover])
+ *
+ * New in Pico Reloaded. Native popovers (HTML popover attribute) styled as
+ * Pico surfaces, no JavaScript needed:
+ *
+ *   <button popovertarget="menu">Options</button>
+ *   <ul id="menu" popover>
+ *     <li><a href="#">Edit</a></li>
+ *     <li><a href="#">Share</a></li>
+ *   </ul>
+ *
+ * - <ul popover> / <menu popover>: a list menu, like details.dropdown.
+ * - Any other element: a card-like surface (padding, border, shadow).
+ *
+ * Placement:
+ * - Browsers with CSS anchor positioning (and anchor-scope): when the
+ *   popover directly follows the button that opens it, it opens under the
+ *   button and flips above or to the other side to stay on screen.
+ * - Elsewhere it opens centered in the viewport (the native default), so
+ *   it works everywhere popovers do.
+ *
+ * Entry/exit transitions use @starting-style and transition-behavior,
+ * and are disabled by prefers-reduced-motion (utilities/reduce-motion).
+ *
+ * Customize with variables (no defaults are set, so they can be set on
+ * :root or on any ancestor):
+ *   --pico-popover-background-color, --pico-popover-border-color,
+ *   --pico-popover-box-shadow, --pico-popover-color,
+ *   --pico-popover-hover-background-color, --pico-popover-offset
+ */
+
+& [popover] {
+  max-width: min(calc(100vw - var(--pico-spacing) * 2), 40rem);
+  max-height: calc(100vh - var(--pico-spacing) * 2);
+  margin: auto;
+  padding: var(--pico-spacing);
+  overflow: auto;
+  border: var(--pico-border-width) solid var(--pico-popover-border-color, var(--pico-muted-border-color));
+  border-radius: var(--pico-border-radius);
+  background-color: var(--pico-popover-background-color, var(--pico-card-background-color, var(--pico-background-color)));
+  box-shadow: var(--pico-popover-box-shadow, var(--pico-box-shadow));
+  color: var(--pico-popover-color, var(--pico-color));
+}
+
+& [popover]::backdrop {
+  background-color: transparent;
+}
+
+/* Menus: <ul popover> and <menu popover> */
+& :is(ul, menu)[popover] {
+  min-width: 10rem;
+  padding: calc(var(--pico-form-element-spacing-vertical, 0.75rem) * 0.5) 0;
+  list-style: none;
+}
+
+& :is(ul, menu)[popover] li {
+  margin-bottom: 0;
+  padding: calc(var(--pico-form-element-spacing-vertical, 0.75rem) * 0.5) var(--pico-form-element-spacing-horizontal, 1rem);
+  list-style: none;
+}
+
+& :is(ul, menu)[popover] li a,
+& :is(ul, menu)[popover] li button {
+  display: block;
+  width: calc(100% + var(--pico-form-element-spacing-horizontal, 1rem) * 2);
+  margin: calc(var(--pico-form-element-spacing-vertical, 0.75rem) * -0.5) calc(var(--pico-form-element-spacing-horizontal, 1rem) * -1);
+  padding: calc(var(--pico-form-element-spacing-vertical, 0.75rem) * 0.5) var(--pico-form-element-spacing-horizontal, 1rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--pico-popover-color, var(--pico-color));
+  font-size: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+& :is(ul, menu)[popover] li :is(a, button):is(:hover, :focus-visible, [aria-current]:not([aria-current=false])) {
+  background-color: var(--pico-popover-hover-background-color, var(--pico-muted-border-color));
+}
+
+& :is(ul, menu)[popover] li :is(a, button):focus-visible {
+  outline: none;
+}
+
+/* Entry and exit transitions (where popovers are supported) */
+@supports selector(:popover-open) {
+  & [popover] {
+    transition: opacity var(--pico-transition), transform var(--pico-transition), overlay var(--pico-transition) allow-discrete, display var(--pico-transition) allow-discrete;
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  & [popover]:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    & [popover]:popover-open {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+}
+
+/* Anchor positioning: open next to the button, flip to stay on screen */
+@supports (position-area: block-end) and (anchor-scope: all) {
+  :where(:has(> [popovertarget] + [popover])) {
+    anchor-scope: --pico-popover-anchor;
+  }
+
+  & [popovertarget]:has(+ [popover]) {
+    anchor-name: --pico-popover-anchor;
+  }
+
+  & [popovertarget] + [popover] {
+    position-anchor: --pico-popover-anchor;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    inset: auto;
+    margin: var(--pico-popover-offset, 0.25rem) 0;
+    max-height: none;
+  }
+}

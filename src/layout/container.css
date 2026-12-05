@@ -1,0 +1,43 @@
+/**
+ * Container
+ */
+.container,
+.container-fluid {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--pico-spacing);
+  padding-left: var(--pico-spacing);
+}
+
+@media (--pico-sm) {
+  .container {
+    max-width: 510px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (--pico-md) {
+  .container {
+    max-width: 700px;
+  }
+}
+
+@media (--pico-lg) {
+  .container {
+    max-width: 950px;
+  }
+}
+
+@media (--pico-xl) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+@media (--pico-xxl) {
+  .container {
+    max-width: 1450px;
+  }
+}

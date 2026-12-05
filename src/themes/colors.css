@@ -1,0 +1,510 @@
+/**
+ * Color themes
+ *
+ * Each theme sets the primary colors of the light and dark schemes.
+ * Values reference the OKLCH palette (src/colors/palette.css) with
+ * standard CSS: var(), and relative colors for transparency.
+ *
+ * Select one with the compiler (--theme jade), or pass any CSS color
+ * (--theme "#7c3aed") to generate a theme from it.
+ */
+
+@pico-theme amber {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-amber-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-amber-350);
+    --pico-primary-background: var(--pico-color-amber-200);
+    --pico-primary-underline: rgb(from var(--pico-color-amber-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-amber-250);
+    --pico-primary-hover-background: var(--pico-color-amber-150);
+    --pico-primary-focus: rgb(from var(--pico-color-amber-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-amber-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-amber-550);
+    --pico-primary-background: var(--pico-color-amber-200);
+    --pico-primary-underline: rgb(from var(--pico-color-amber-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-amber-650);
+    --pico-primary-hover-background: var(--pico-color-amber-250);
+    --pico-primary-focus: rgb(from var(--pico-color-amber-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme azure {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-azure-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-azure-350);
+    --pico-primary-background: var(--pico-color-azure-550);
+    --pico-primary-underline: rgb(from var(--pico-color-azure-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-azure-250);
+    --pico-primary-hover-background: var(--pico-color-azure-500);
+    --pico-primary-focus: rgb(from var(--pico-color-azure-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-azure-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-azure-550);
+    --pico-primary-background: var(--pico-color-azure-550);
+    --pico-primary-underline: rgb(from var(--pico-color-azure-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-azure-650);
+    --pico-primary-hover-background: var(--pico-color-azure-600);
+    --pico-primary-focus: rgb(from var(--pico-color-azure-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme blue {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-blue-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-blue-350);
+    --pico-primary-background: var(--pico-color-blue-550);
+    --pico-primary-underline: rgb(from var(--pico-color-blue-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-blue-250);
+    --pico-primary-hover-background: var(--pico-color-blue-500);
+    --pico-primary-focus: rgb(from var(--pico-color-blue-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-blue-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-blue-550);
+    --pico-primary-background: var(--pico-color-blue-550);
+    --pico-primary-underline: rgb(from var(--pico-color-blue-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-blue-650);
+    --pico-primary-hover-background: var(--pico-color-blue-600);
+    --pico-primary-focus: rgb(from var(--pico-color-blue-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme cyan {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-cyan-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-cyan-350);
+    --pico-primary-background: var(--pico-color-cyan-550);
+    --pico-primary-underline: rgb(from var(--pico-color-cyan-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-cyan-250);
+    --pico-primary-hover-background: var(--pico-color-cyan-500);
+    --pico-primary-focus: rgb(from var(--pico-color-cyan-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-cyan-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-cyan-550);
+    --pico-primary-background: var(--pico-color-cyan-550);
+    --pico-primary-underline: rgb(from var(--pico-color-cyan-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-cyan-650);
+    --pico-primary-hover-background: var(--pico-color-cyan-600);
+    --pico-primary-focus: rgb(from var(--pico-color-cyan-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme fuchsia {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-fuchsia-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-fuchsia-350);
+    --pico-primary-background: var(--pico-color-fuchsia-550);
+    --pico-primary-underline: rgb(from var(--pico-color-fuchsia-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-fuchsia-250);
+    --pico-primary-hover-background: var(--pico-color-fuchsia-500);
+    --pico-primary-focus: rgb(from var(--pico-color-fuchsia-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-fuchsia-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-fuchsia-550);
+    --pico-primary-background: var(--pico-color-fuchsia-550);
+    --pico-primary-underline: rgb(from var(--pico-color-fuchsia-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-fuchsia-650);
+    --pico-primary-hover-background: var(--pico-color-fuchsia-600);
+    --pico-primary-focus: rgb(from var(--pico-color-fuchsia-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme green {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-green-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-green-350);
+    --pico-primary-background: var(--pico-color-green-500);
+    --pico-primary-underline: rgb(from var(--pico-color-green-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-green-250);
+    --pico-primary-hover-background: var(--pico-color-green-450);
+    --pico-primary-focus: rgb(from var(--pico-color-green-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-green-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-green-550);
+    --pico-primary-background: var(--pico-color-green-500);
+    --pico-primary-underline: rgb(from var(--pico-color-green-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-green-650);
+    --pico-primary-hover-background: var(--pico-color-green-550);
+    --pico-primary-focus: rgb(from var(--pico-color-green-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme grey {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-grey-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-grey-350);
+    --pico-primary-background: var(--pico-color-grey-300);
+    --pico-primary-underline: rgb(from var(--pico-color-grey-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-grey-250);
+    --pico-primary-hover-background: var(--pico-color-grey-250);
+    --pico-primary-focus: rgb(from var(--pico-color-grey-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-grey-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-grey-550);
+    --pico-primary-background: var(--pico-color-grey-300);
+    --pico-primary-underline: rgb(from var(--pico-color-grey-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-grey-650);
+    --pico-primary-hover-background: var(--pico-color-grey-350);
+    --pico-primary-focus: rgb(from var(--pico-color-grey-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme indigo {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-indigo-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-indigo-350);
+    --pico-primary-background: var(--pico-color-indigo-600);
+    --pico-primary-underline: rgb(from var(--pico-color-indigo-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-indigo-250);
+    --pico-primary-hover-background: var(--pico-color-indigo-550);
+    --pico-primary-focus: rgb(from var(--pico-color-indigo-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-indigo-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-indigo-550);
+    --pico-primary-background: var(--pico-color-indigo-600);
+    --pico-primary-underline: rgb(from var(--pico-color-indigo-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-indigo-650);
+    --pico-primary-hover-background: var(--pico-color-indigo-650);
+    --pico-primary-focus: rgb(from var(--pico-color-indigo-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme jade {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-jade-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-jade-350);
+    --pico-primary-background: var(--pico-color-jade-550);
+    --pico-primary-underline: rgb(from var(--pico-color-jade-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-jade-250);
+    --pico-primary-hover-background: var(--pico-color-jade-500);
+    --pico-primary-focus: rgb(from var(--pico-color-jade-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-jade-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-jade-550);
+    --pico-primary-background: var(--pico-color-jade-550);
+    --pico-primary-underline: rgb(from var(--pico-color-jade-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-jade-650);
+    --pico-primary-hover-background: var(--pico-color-jade-600);
+    --pico-primary-focus: rgb(from var(--pico-color-jade-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme lime {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-lime-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-lime-350);
+    --pico-primary-background: var(--pico-color-lime-200);
+    --pico-primary-underline: rgb(from var(--pico-color-lime-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-lime-250);
+    --pico-primary-hover-background: var(--pico-color-lime-150);
+    --pico-primary-focus: rgb(from var(--pico-color-lime-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-lime-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-lime-550);
+    --pico-primary-background: var(--pico-color-lime-200);
+    --pico-primary-underline: rgb(from var(--pico-color-lime-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-lime-650);
+    --pico-primary-hover-background: var(--pico-color-lime-250);
+    --pico-primary-focus: rgb(from var(--pico-color-lime-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme orange {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-orange-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-orange-350);
+    --pico-primary-background: var(--pico-color-orange-500);
+    --pico-primary-underline: rgb(from var(--pico-color-orange-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-orange-250);
+    --pico-primary-hover-background: var(--pico-color-orange-450);
+    --pico-primary-focus: rgb(from var(--pico-color-orange-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-orange-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-orange-550);
+    --pico-primary-background: var(--pico-color-orange-500);
+    --pico-primary-underline: rgb(from var(--pico-color-orange-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-orange-650);
+    --pico-primary-hover-background: var(--pico-color-orange-550);
+    --pico-primary-focus: rgb(from var(--pico-color-orange-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme pink {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-pink-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-pink-350);
+    --pico-primary-background: var(--pico-color-pink-500);
+    --pico-primary-underline: rgb(from var(--pico-color-pink-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-pink-250);
+    --pico-primary-hover-background: var(--pico-color-pink-450);
+    --pico-primary-focus: rgb(from var(--pico-color-pink-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-pink-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-pink-550);
+    --pico-primary-background: var(--pico-color-pink-500);
+    --pico-primary-underline: rgb(from var(--pico-color-pink-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-pink-650);
+    --pico-primary-hover-background: var(--pico-color-pink-550);
+    --pico-primary-focus: rgb(from var(--pico-color-pink-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme pumpkin {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-pumpkin-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-pumpkin-350);
+    --pico-primary-background: var(--pico-color-pumpkin-300);
+    --pico-primary-underline: rgb(from var(--pico-color-pumpkin-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-pumpkin-250);
+    --pico-primary-hover-background: var(--pico-color-pumpkin-250);
+    --pico-primary-focus: rgb(from var(--pico-color-pumpkin-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-pumpkin-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-pumpkin-550);
+    --pico-primary-background: var(--pico-color-pumpkin-300);
+    --pico-primary-underline: rgb(from var(--pico-color-pumpkin-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-pumpkin-650);
+    --pico-primary-hover-background: var(--pico-color-pumpkin-350);
+    --pico-primary-focus: rgb(from var(--pico-color-pumpkin-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme purple {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-purple-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-purple-350);
+    --pico-primary-background: var(--pico-color-purple-600);
+    --pico-primary-underline: rgb(from var(--pico-color-purple-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-purple-250);
+    --pico-primary-hover-background: var(--pico-color-purple-550);
+    --pico-primary-focus: rgb(from var(--pico-color-purple-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-purple-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-purple-550);
+    --pico-primary-background: var(--pico-color-purple-600);
+    --pico-primary-underline: rgb(from var(--pico-color-purple-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-purple-650);
+    --pico-primary-hover-background: var(--pico-color-purple-650);
+    --pico-primary-focus: rgb(from var(--pico-color-purple-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme red {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-red-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-red-350);
+    --pico-primary-background: var(--pico-color-red-550);
+    --pico-primary-underline: rgb(from var(--pico-color-red-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-red-250);
+    --pico-primary-hover-background: var(--pico-color-red-500);
+    --pico-primary-focus: rgb(from var(--pico-color-red-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-red-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-red-550);
+    --pico-primary-background: var(--pico-color-red-550);
+    --pico-primary-underline: rgb(from var(--pico-color-red-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-red-650);
+    --pico-primary-hover-background: var(--pico-color-red-600);
+    --pico-primary-focus: rgb(from var(--pico-color-red-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme sand {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-sand-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-sand-350);
+    --pico-primary-background: var(--pico-color-sand-200);
+    --pico-primary-underline: rgb(from var(--pico-color-sand-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-sand-250);
+    --pico-primary-hover-background: var(--pico-color-sand-150);
+    --pico-primary-focus: rgb(from var(--pico-color-sand-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-sand-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-sand-550);
+    --pico-primary-background: var(--pico-color-sand-200);
+    --pico-primary-underline: rgb(from var(--pico-color-sand-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-sand-650);
+    --pico-primary-hover-background: var(--pico-color-sand-250);
+    --pico-primary-focus: rgb(from var(--pico-color-sand-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme slate {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-slate-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-slate-350);
+    --pico-primary-background: var(--pico-color-slate-600);
+    --pico-primary-underline: rgb(from var(--pico-color-slate-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-slate-250);
+    --pico-primary-hover-background: var(--pico-color-slate-550);
+    --pico-primary-focus: rgb(from var(--pico-color-slate-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-slate-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-slate-550);
+    --pico-primary-background: var(--pico-color-slate-600);
+    --pico-primary-underline: rgb(from var(--pico-color-slate-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-slate-650);
+    --pico-primary-hover-background: var(--pico-color-slate-650);
+    --pico-primary-focus: rgb(from var(--pico-color-slate-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme violet {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-violet-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-violet-350);
+    --pico-primary-background: var(--pico-color-violet-600);
+    --pico-primary-underline: rgb(from var(--pico-color-violet-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-violet-250);
+    --pico-primary-hover-background: var(--pico-color-violet-550);
+    --pico-primary-focus: rgb(from var(--pico-color-violet-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-violet-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-violet-550);
+    --pico-primary-background: var(--pico-color-violet-600);
+    --pico-primary-underline: rgb(from var(--pico-color-violet-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-violet-650);
+    --pico-primary-hover-background: var(--pico-color-violet-650);
+    --pico-primary-focus: rgb(from var(--pico-color-violet-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@pico-theme yellow {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-yellow-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-yellow-350);
+    --pico-primary-background: var(--pico-color-yellow-100);
+    --pico-primary-underline: rgb(from var(--pico-color-yellow-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-yellow-250);
+    --pico-primary-hover-background: color-mix(in srgb, var(--pico-color-yellow-100), var(--pico-color-yellow-50));
+    --pico-primary-focus: rgb(from var(--pico-color-yellow-350) r g b / 0.375);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-yellow-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-yellow-550);
+    --pico-primary-background: var(--pico-color-yellow-100);
+    --pico-primary-underline: rgb(from var(--pico-color-yellow-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-yellow-650);
+    --pico-primary-hover-background: var(--pico-color-yellow-150);
+    --pico-primary-focus: rgb(from var(--pico-color-yellow-400) r g b / 0.5);
+    --pico-primary-inverse: #000;
+    --pico-switch-thumb-box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
+  }
+}
+
+@pico-theme zinc {
+  @pico-scheme dark {
+    --pico-text-selection-color: rgb(from var(--pico-color-zinc-350) r g b / 0.1875);
+    --pico-primary: var(--pico-color-zinc-350);
+    --pico-primary-background: var(--pico-color-zinc-550);
+    --pico-primary-underline: rgb(from var(--pico-color-zinc-350) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-zinc-250);
+    --pico-primary-hover-background: var(--pico-color-zinc-500);
+    --pico-primary-focus: rgb(from var(--pico-color-zinc-350) r g b / 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  @pico-scheme light {
+    --pico-text-selection-color: rgb(from var(--pico-color-zinc-400) r g b / 0.25);
+    --pico-primary: var(--pico-color-zinc-550);
+    --pico-primary-background: var(--pico-color-zinc-550);
+    --pico-primary-underline: rgb(from var(--pico-color-zinc-550) r g b / 0.5);
+    --pico-primary-hover: var(--pico-color-zinc-650);
+    --pico-primary-hover-background: var(--pico-color-zinc-600);
+    --pico-primary-focus: rgb(from var(--pico-color-zinc-400) r g b / 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}

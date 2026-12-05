@@ -1,0 +1,21 @@
+/*
+ * Breakpoints
+ *
+ * Custom media queries (CSS Media Queries Level 5), resolved by the
+ * compiler. Change them with the `breakpoints` option, which also updates
+ * the container widths and root font sizes that go with each one:
+ *
+ *   pico build --breakpoint md=800px:740px
+ *
+ *   key   min-width  container  root font size
+ *   sm    576px      510px      106.25% (17px)
+ *   md    768px      700px      112.5%  (18px)
+ *   lg    1024px     950px      118.75% (19px)
+ *   xl    1280px     1200px     125%    (20px)
+ *   xxl   1536px     1450px     131.25% (21px)
+ */
+@custom-media --pico-sm (min-width: 576px);
+@custom-media --pico-md (min-width: 768px);
+@custom-media --pico-lg (min-width: 1024px);
+@custom-media --pico-xl (min-width: 1280px);
+@custom-media --pico-xxl (min-width: 1536px);
