@@ -1,0 +1,62 @@
+@charset "UTF-8";
+/*!
+ * Pico Reloaded v{{version}} (https://github.com/jtarleton/pico-reloaded)
+ * A fork of Pico CSS v2.1.1 by Lucas Larroche (https://picocss.com)
+ * Copyright 2019-2026 - Licensed under MIT
+ */
+
+/*
+ * Pico's source is plain CSS. This entry file lists the modules in
+ * cascade order; the compiler (`pico build`) inlines them, resolves the
+ * build directives and writes the CSS you ship. Disable a module with
+ * `--no-module components/modal` or `modules: { "components/modal": false }`.
+ */
+
+@import "./breakpoints.css";
+
+/* Theming */
+@import "./themes/styles.css"; /* design tokens */
+@import "./themes/schemes.css"; /* light and dark color schemes */
+
+/* Layout */
+@import "./layout/document.css"; /* html */
+@import "./layout/landmarks.css"; /* body, header, main, footer */
+@import "./layout/section.css"; /* section */
+@import "./layout/container.css"; /* .container, .container-fluid */
+@import "./layout/grid.css"; /* .grid */
+@import "./layout/overflow-auto.css"; /* .overflow-auto */
+
+/* Content */
+@import "./content/typography.css"; /* headings, p, ul, blockquote, ... */
+@import "./content/link.css"; /* a, role="link" */
+@import "./content/button.css"; /* button, role="button", type="button", type="submit" ... */
+@import "./content/table.css"; /* table, tr, td, ... */
+@import "./content/embedded.css"; /* audio, canvas, iframe, img, svg, video */
+@import "./content/code.css"; /* pre, code, ... */
+@import "./content/figure.css"; /* figure, figcaption */
+@import "./content/misc.css"; /* hr, template, [hidden], dialog, canvas */
+
+/* Forms */
+@import "./forms/basics.css"; /* input, select, textarea, label, fieldset, legend */
+@import "./forms/checkbox-radio-switch.css"; /* type="checkbox", type="radio", role="switch" */
+@import "./forms/input-color.css"; /* type="color" */
+@import "./forms/input-date.css"; /* type="date", type="datetime-local", type="month", type="time", type="week" */
+@import "./forms/input-file.css"; /* type="file" */
+@import "./forms/input-range.css"; /* type="range" */
+@import "./forms/input-search.css"; /* type="search" */
+
+/* Components */
+@import "./components/accordion.css"; /* details, summary */
+@import "./components/card.css"; /* article */
+@import "./components/dropdown.css"; /* details.dropdown */
+@import "./components/group.css"; /* role="group" */
+@import "./components/loading.css"; /* aria-busy=true */
+@import "./components/modal.css"; /* dialog */
+@import "./components/nav.css"; /* nav */
+@import "./components/progress.css"; /* progress */
+@import "./components/tooltip.css"; /* data-tooltip */
+@import "./components/popover.css"; /* [popover], new in v3 */
+
+/* Utilities */
+@import "./utilities/accessibility.css"; /* -ms-touch-action, aria-* */
+@import "./utilities/reduce-motion.css"; /* prefers-reduced-motion */

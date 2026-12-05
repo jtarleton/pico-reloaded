@@ -1,7 +1,19 @@
 @charset "UTF-8";
+
 /*!
- * Pico CSS ✨ v2.1.1 (https://picocss.com)
- * Copyright 2019-2025 - Licensed under MIT
+ * Pico Reloaded v3.0.0-alpha.1 (https://github.com/jtarleton/pico-reloaded)
+ * A fork of Pico CSS v2.1.1 by Lucas Larroche (https://picocss.com)
+ * Copyright 2019-2026 - Licensed under MIT
+ */
+/**
+ * Palette
+ *
+ * 20 color families x 19 shades, authored in OKLCH: perceptually uniform,
+ * so equal steps look equally different, and ready for wide-gamut colors.
+ *
+ * These are the exact Pico v2 colors: every value converts back to the
+ * same 8-bit sRGB color. The compiler resolves var(--pico-color-*)
+ * references at build time, and emits hex/rgb() for the compat target.
  */
 :root,
 :host {
@@ -199,7 +211,7 @@
   --pico-color-jade-400: #00a66e;
   --pico-color-jade-350: #00b478;
   --pico-color-jade-300: #00c482;
-  --pico-color-jade-250: #00cc88;
+  --pico-color-jade-250: #0c8;
   --pico-color-jade-200: #21e299;
   --pico-color-jade-150: #39f1a6;
   --pico-color-jade-100: #70fcba;
@@ -345,7 +357,7 @@
   --pico-color-sand-100: #e8e2d2;
   --pico-color-sand-50: #f2f0ec;
   --pico-color-sand: #ccc6b4;
-  --pico-color-grey-950: #111111;
+  --pico-color-grey-950: #111;
   --pico-color-grey-900: #1b1b1b;
   --pico-color-grey-850: #262626;
   --pico-color-grey-800: #303030;
@@ -354,7 +366,7 @@
   --pico-color-grey-650: #525252;
   --pico-color-grey-600: #5e5e5e;
   --pico-color-grey-550: #6a6a6a;
-  --pico-color-grey-500: #777777;
+  --pico-color-grey-500: #777;
   --pico-color-grey-450: #808080;
   --pico-color-grey-400: #919191;
   --pico-color-grey-350: #9e9e9e;

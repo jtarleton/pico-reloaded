@@ -1,6 +1,6 @@
 {
-  "name": "picocss/pico",
-  "description": "Minimal CSS Framework for semantic HTML.",
+  "name": "jtarleton/pico-reloaded",
+  "description": "Minimal CSS framework for semantic HTML, in plain modern CSS. A drop-in replacement for Pico CSS v2.",
   "keywords": [
     "css",
     "css-framework",
@@ -11,10 +11,11 @@
     "minimalist",
     "minimalistic",
     "native-html",
-    "scss-framework",
-    "semantic"
+    "semantic",
+    "oklch",
+    "cascade-layers"
   ],
-  "homepage": "https://picocss.com",
+  "homepage": "https://github.com/jtarleton/pico-reloaded",
   "authors": [
     {
       "name": "Lucas Larroche",
@@ -24,7 +25,7 @@
     }
   ],
   "support": {
-    "issues": "https://github.com/picocss/pico/issues/"
+    "issues": "https://github.com/jtarleton/pico-reloaded/issues"
   },
   "license": "MIT"
 }

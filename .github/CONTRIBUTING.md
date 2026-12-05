@@ -1,22 +1,24 @@
-# Contributing to Pico
+# Contributing to Pico Reloaded
 
-Thanks for your interest in contributing to Pico CSS! Please take a moment to review this document before submitting a [bug report](https://github.com/picocss/pico/issues) or a [pull request](https://github.com/picocss/pico/pulls).
+Issues and pull requests are welcome at
+[jtarleton/pico-reloaded](https://github.com/jtarleton/pico-reloaded).
 
-## Bug reports
+## Ground rules
 
-The [issue tracker]((https://github.com/picocss/pico/issues)) is the preferred channel for bug reports, but please respect the following restrictions:
-- Please do not use the issue tracker for personal support requests. [Open a question in our discussion forums](https://github.com/picocss/pico/discussions/categories/help) instead.
-- Please do not use the issue tracker for feature requests.  Instead, use our discussion forums to [suggest any ideas](https://github.com/picocss/pico/discussions/categories/ideas) you have.
+1. **Backward compatibility is a test, not a goal.** `npm test` rebuilds all
+   119 CSS files Pico v2.1.1 shipped and compares them rule for rule. A change
+   that alters v2 output is a breaking change and needs a very good reason.
+2. **New features are additive.** Put them in a new module (see
+   `src/components/popover.css`) and add it to `V3_MODULES` in
+   `compiler/index.js`, so `compat: "v2"` can still produce the v2 rule set.
+3. **Plain CSS first.** Source files are standard CSS. Build directives
+   (`@pico-if`, `@pico-scheme`, `&` scope markers) are documented in the README.
+4. **No runtime dependencies** for the compiler.
 
-## Pull requests
+## Workflow
 
-Good pull requests, patches, improvements, and new features are a fantastic help.
-
-**Please ask before starting work on any significant new features.**
-We recommend that you first [suggest your feature idea in our discussion forums](https://github.com/picocss/pico/discussions/categories/ideas).
-
-[`dev`](https://github.com/picocss/pico/tree/dev) branch is open for pull requests on `v2`.
-
-[`v1-dev`](https://github.com/picocss/pico/tree/v1-dev) branch is open to pull requests on `v1`.
-
-**Do not edit [`/css`](https://github.com/picocss/pico/tree/master/css) files directly.** Edit the source files in [`/scss`](https://github.com/picocss/pico/tree/master/scss), then recompile the [`/css`](https://github.com/picocss/pico/tree/master/css) files with `yarn build`.
+```sh
+npm test               # unit + v2 golden tests (Node 22+)
+npm run build          # regenerate css/ (commit it with your change)
+npm run test:browser   # computed-style checks in headless Chrome
+```

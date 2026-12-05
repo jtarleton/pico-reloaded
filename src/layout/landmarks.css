@@ -1,0 +1,85 @@
+/**
+ * Landmarks
+ */
+
+/* Reboot based on:
+ * - normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css
+ * - sanitize.css v13.0.0 | CC0 1.0 Universal | github.com/csstools/sanitize.css
+ */
+
+/* 1. Remove the margin in all browsers (opinionated) */
+body {
+  width: 100%;
+  margin: 0; /* 1 */
+}
+
+/* Render the `main` element consistently in IE */
+main {
+  display: block;
+}
+
+/* Regular vertical spacings for <header>, <main>, <footer> */
+@pico-if not semantic-container {
+  & body > header,
+  & body > main,
+  & body > footer {
+    padding-block: var(--pico-block-spacing-vertical);
+  }
+}
+
+/* <header>, <main>, <footer> as containers (classless versions) */
+@pico-if semantic-container {
+  & body > header,
+  & body > main,
+  & body > footer {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+  }
+
+  /* Centered viewport (disabled in the fluid versions) */
+  @pico-if viewport {
+    @media (--pico-sm) {
+      & body > header,
+      & body > main,
+      & body > footer {
+        max-width: 510px;
+        padding-right: 0;
+        padding-left: 0;
+      }
+    }
+
+    @media (--pico-md) {
+      & body > header,
+      & body > main,
+      & body > footer {
+        max-width: 700px;
+      }
+    }
+
+    @media (--pico-lg) {
+      & body > header,
+      & body > main,
+      & body > footer {
+        max-width: 950px;
+      }
+    }
+
+    @media (--pico-xl) {
+      & body > header,
+      & body > main,
+      & body > footer {
+        max-width: 1200px;
+      }
+    }
+
+    @media (--pico-xxl) {
+      & body > header,
+      & body > main,
+      & body > footer {
+        max-width: 1450px;
+      }
+    }
+  }
+}
