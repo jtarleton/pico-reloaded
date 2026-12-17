@@ -18,7 +18,7 @@ with a **zero-dependency compiler**. It's a fork of
 
 ```html
 <!-- Exactly where Pico v2 was: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.1/css/pico.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.2/css/pico.min.css" />
 ```
 
 > Upgrading from Pico v2 CSS: change the URL. Upgrading from Pico v2 **Sass**:

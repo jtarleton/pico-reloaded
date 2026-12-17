@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /*!
- * Pico Reloaded v3.0.0-alpha.1 (https://github.com/jtarleton/pico-reloaded)
+ * Pico Reloaded v3.0.0-alpha.2 (https://github.com/jtarleton/pico-reloaded)
  * A fork of Pico CSS v2.1.1 by Lucas Larroche (https://picocss.com)
  * Copyright 2019-2026 - Licensed under MIT
  */
@@ -2286,7 +2286,7 @@
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
-    color: var(--pico-popover-color, var(--pico-color));
+    color: inherit;
     font-size: inherit;
     text-align: start;
     text-decoration: none;

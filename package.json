@@ -1,6 +1,6 @@
 {
   "name": "pico-reloaded",
-  "version": "3.0.0-alpha.1",
+  "version": "3.0.0-alpha.2",
   "description": "Minimal CSS framework for semantic HTML, rewritten in plain modern CSS: OKLCH colors, cascade layers, popovers, and a zero-dependency compiler. A drop-in replacement for Pico CSS v2.",
   "license": "MIT",
   "author": "Lucas Larroche (Pico CSS), Pico Reloaded contributors",

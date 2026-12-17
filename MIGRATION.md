@@ -6,7 +6,7 @@ Point the URL at this package. File names are unchanged:
 
 ```diff
 - https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.conditional.min.css
-+ https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.1/css/pico.conditional.min.css
++ https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.2/css/pico.conditional.min.css
 ```
 
 If you use Subresource Integrity (`integrity="sha384-…"`), update the hash,

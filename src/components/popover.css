@@ -71,7 +71,9 @@
   border-radius: 0;
   background-color: transparent;
   box-shadow: none;
-  color: var(--pico-popover-color, var(--pico-color));
+  /* The menu's color. Not var(--pico-color): links and buttons set it on
+     themselves (primary for links, the white button text for buttons). */
+  color: inherit;
   font-size: inherit;
   text-align: start;
   text-decoration: none;

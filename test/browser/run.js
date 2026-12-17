@@ -179,7 +179,8 @@ try {
       document.getElementById("open").click();
       await new Promise((r) => setTimeout(r, 50));
       const menu = document.getElementById("menu");
-      const one = { open: menu.matches(":popover-open"), button: rect(document.getElementById("open")), menu: rect(menu), bg: getComputedStyle(menu).backgroundColor, radius: getComputedStyle(menu).borderRadius };
+      const color = (el) => getComputedStyle(el).color;
+      const one = { open: menu.matches(":popover-open"), button: rect(document.getElementById("open")), menu: rect(menu), bg: getComputedStyle(menu).backgroundColor, radius: getComputedStyle(menu).borderRadius, menuColor: color(menu), linkColor: color(menu.querySelector("a")), buttonColor: color(menu.querySelector("button")) };
       menu.hidePopover();
       document.getElementById("open2").click();
       await new Promise((r) => setTimeout(r, 50));
@@ -191,6 +192,9 @@ try {
     const diffs = [];
     if (!r.one.open) diffs.push("popover did not open");
     if (r.one.radius === "0px") diffs.push("popover not styled");
+    // Menu items take the menu's text color, links and buttons alike.
+    if (r.one.linkColor !== r.one.menuColor) diffs.push(`menu link color ${r.one.linkColor} is not the menu color ${r.one.menuColor}`);
+    if (r.one.buttonColor !== r.one.menuColor) diffs.push(`menu button color ${r.one.buttonColor} is not the menu color ${r.one.menuColor}`);
     if (support) {
       if (Math.abs(r.one.menu.top - r.one.button.bottom - 4) > 2) diffs.push(`menu top ${r.one.menu.top} not under button bottom ${r.one.button.bottom}`);
       if (Math.abs(r.one.menu.left - r.one.button.left) > 2) diffs.push(`menu left ${r.one.menu.left} not aligned with button ${r.one.button.left}`);

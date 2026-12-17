@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0-alpha.2
+
+### Fixed
+- Popover menus: a `<button>` in `<ul popover>` / `<menu popover>` had white
+  text on the white menu. Menu items now take the menu's color
+  (`--pico-popover-color`, or the text color), links and buttons alike, as
+  in `details.dropdown`. Links in popover menus were primary-colored before.
+
 ## 3.0.0-alpha.1
 
 A rewrite of Pico CSS v2.1.1's toolchain. The CSS it produces is
